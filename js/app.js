@@ -3,7 +3,11 @@ esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','
 function setTheme(t){root.setAttribute('data-bs-theme',t);localStorage.t=t}
 document.addEventListener('click',e=>{if(e.target.closest('#themeBtn'))setTheme(root.dataset.bsTheme=='dark'?'light':'dark')});
 // Deterrents only: a visible photo can always be screenshotted
-['contextmenu','dragstart'].forEach(v=>document.addEventListener(v,e=>{if(e.target.tagName=='IMG'||e.target.closest('.protect'))e.preventDefault()}));
+const tip=document.createElement('div');tip.className='prot-tip';
+tip.innerHTML='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>All photographs are protected. Saving, copying or reusing them without written permission isn&rsquo;t allowed. Please get in touch to license an image.</span>';
+document.body.appendChild(tip);
+let tt;const showTip=e=>{const w=tip.offsetWidth||260,h=tip.offsetHeight||70;tip.style.left=Math.max(8,Math.min(e.clientX+14,innerWidth-w-8))+'px';tip.style.top=Math.max(8,Math.min(e.clientY+14,innerHeight-h-8))+'px';tip.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>tip.classList.remove('on'),900)};
+['contextmenu','dragstart'].forEach(v=>document.addEventListener(v,e=>{if(e.target.tagName=='IMG'||e.target.closest('.protect')){e.preventDefault();showTip(e)}}));
 const vid=localStorage.vid||(localStorage.vid=crypto.randomUUID()),liked=new Set(JSON.parse(localStorage.liked||'[]'));
 const CAT={events:'Events',nature:'Nature &amp; Wildlife',street:'Street &amp; Travel',mono:'Monochrome'};
 const card=p=>{const r=p.width/p.height;return `<figure class="g" data-id="${p.id}" style="flex:${r*100} 1 calc(var(--h)*${r})"><div class="protect"><img loading="lazy" decoding="async" src="${p.url}" width="${p.width}" height="${p.height}" alt="${esc(p.title)}"></div><figcaption>${p.categories.map(c=>CAT[c]).join(' · ')}</figcaption></figure>`};
