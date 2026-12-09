@@ -156,15 +156,155 @@ body.home .plx h2{font-size:clamp(1.1rem,2.6vw,1.9rem);text-transform:none;lette
 .plx-card b{display:block;font-weight:300;text-transform:uppercase;letter-spacing:.2em;font-size:.74rem;margin-bottom:.6rem}
 .plx-card p{margin:0;font-size:.82rem;opacity:.8}
 @media(max-width:575px){.plx{padding:4.5rem 0}.plx-card{padding:1rem .7rem}.plx-card b{letter-spacing:.14em;font-size:.68rem}.plx-card p{font-size:.76rem}}
-/* bigger, deeper parallax section */
+
+/* grid sizes: phone / tablet / desktop */
+.grid{--h:330px;gap:6px}
+@media(max-width:991px){.grid{--h:220px}}
+@media(max-width:575px){.grid{--h:95px;gap:3px}}
+/* smaller text, main page */
+body.home h1{font-size:clamp(1.5rem,4vw,3rem)}
+body.home h2{font-size:clamp(1rem,2vw,1.35rem)}
+body.home .tag,body.home .eyebrow{font-size:.62rem;letter-spacing:.24em}
+#about p{font-size:.9rem}#about .about-lead{font-size:1rem}
+body.home .btn-ac{font-size:.65rem;padding:.6rem 1.5rem}
+body.home .form-control,body.home .form-select{font-size:.85rem}
+@media(max-width:767px){body.home .form-control,body.home .form-select{font-size:16px}}
+/* parallax section: taller, less zoom */
 .plx{min-height:100vh;padding:9rem 0}
-.plx-bg{inset:-32% 0}
-@media(max-width:991px){.plx{min-height:90vh;padding:7rem 0}}
-@media(max-width:575px){.plx{min-height:85vh;padding:6rem 0}}
-/* less zoom in the parallax photos */
 .plx-bg{inset:-16% 0}
 .plx-bg .s{transform:none;transition:opacity .9s}
+@media(max-width:991px){.plx{min-height:90vh;padding:7rem 0}.about-photo{width:fit-content;margin:0 auto}}
 /* image protection tooltip */
 .prot-tip{position:fixed;z-index:3000;display:flex;gap:.6rem;align-items:flex-start;max-width:280px;padding:.75rem .9rem;border-radius:12px;font-size:.74rem;line-height:1.45;color:var(--fg);background:color-mix(in srgb,var(--bg) 84%,transparent);border:1px solid var(--glass-bd);-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);box-shadow:0 12px 36px var(--glass-sh);opacity:0;transform:translateY(6px) scale(.97);transition:opacity .25s,transform .25s;pointer-events:none}
 .prot-tip svg{flex:none;margin-top:1px;color:var(--ac)}
 .prot-tip.on{opacity:1;transform:none}
+/* footer */
+.foot{padding:3rem 1rem 2.2rem;text-align:center}
+.foot-btns{display:flex;justify-content:center;gap:.7rem;margin-bottom:1.6rem}
+.foot-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.7rem 1.8rem;margin-bottom:1.4rem}
+.foot-social a{color:var(--fg);text-decoration:none;text-transform:uppercase;letter-spacing:.22em;font-size:.68rem;opacity:.75;transition:opacity .3s,color .3s}
+.foot-social a:hover{opacity:1;color:var(--ac)}
+.foot .copy{margin:0;font-size:.7rem;opacity:.6;letter-spacing:.06em}
+@media(max-width:767px){
+ .foot-social{gap:.6rem}
+ .foot-social a{width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--glass-bd);border-radius:50%;background:var(--glass-bg);opacity:1}
+ .foot-btns .btn-ac{width:44px;height:44px;padding:0;border-radius:50%;display:inline-grid;place-items:center}
+}
+/* mobile: smaller main-page elements */
+@media(max-width:575px){
+ section{padding:3.5rem 0}
+ .hero{min-height:520px}
+ .hero .logo{width:min(46vw,190px)}
+ body.home h1{font-size:clamp(1.15rem,5.6vw,1.55rem);margin:1rem 0}
+ body.home .tag{font-size:.54rem;letter-spacing:.2em;margin-bottom:1.3rem}
+ body.home .btn-ac{font-size:.58rem;padding:.5rem 1.2rem}
+ .scroll i{height:36px}
+ body.home h2{font-size:.9rem;letter-spacing:.14em}
+ body.home .eyebrow{font-size:.55rem;margin-bottom:.7rem}
+ body.home .plx h2{font-size:.95rem}
+ .plx{min-height:auto;padding:4rem 0}
+ #about p{font-size:.8rem}#about .about-lead{font-size:.88rem}
+ .about-photo img{max-height:32vh;max-width:56vw}
+ body.home .form-control,body.home .form-select{padding:.45rem .1rem}
+ .foot{padding:2rem 1rem 1.6rem}
+}
+/* mobile: even smaller */
+@media(max-width:575px){
+ section{padding:2.8rem 0}
+ .brand-logo{height:22px;min-width:38px}
+ .navbar .nav-link{padding:.45rem .55rem}
+ .ico{width:17px;height:17px}
+ /* hero */
+ .hero .logo{width:min(38vw,150px)}
+ body.home h1{font-size:clamp(1rem,5vw,1.25rem);margin:.8rem 0}
+ body.home .tag{font-size:.5rem;letter-spacing:.16em;margin-bottom:1rem}
+ body.home .btn-ac{font-size:.52rem;padding:.45rem 1rem}
+ .scroll i{height:28px}
+ /* headings */
+ body.home h2{font-size:.78rem;letter-spacing:.12em}
+ body.home .eyebrow{font-size:.5rem;margin-bottom:.5rem}
+ /* what I do */
+ .plx{padding:3rem 0}
+ body.home .plx h2{font-size:.82rem;max-width:260px}
+ .plx-card{padding:.7rem .5rem;border-radius:10px}
+ .plx-card b{font-size:.58rem;letter-spacing:.1em;margin-bottom:.35rem}
+ .plx-card p{font-size:.64rem;line-height:1.35}
+ /* about */
+ #about p{font-size:.7rem}
+ #about .about-lead{font-size:.76rem}
+ .about-photo img{max-height:26vh;max-width:46vw}
+ /* book form */
+ body.home .form-control,body.home .form-select{padding:.35rem .1rem}
+ /* footer */
+ .foot{padding:1.6rem 1rem 1.3rem}
+ .foot-btns{margin-bottom:1.1rem}
+ .foot-row{margin-bottom:1rem}
+ body.home .foot-btns .btn-ac{padding:0;width:38px;height:38px}
+ .foot-social a{width:36px;height:36px}
+ .foot .copy{font-size:.58rem}
+}
+/* mobile: smaller booking form */
+@media(max-width:575px){
+ body.home #bf{max-width:300px;margin:0 auto;--bs-gutter-x:.6rem;--bs-gutter-y:.45rem}
+ body.home #bf .form-control,body.home #bf .form-select{font-size:.72rem;line-height:1.3;min-height:0;padding:.3rem .1rem}
+ body.home #bf .form-select{padding-right:1.5rem;background-size:11px}
+ body.home #bf textarea.form-control{height:3.8rem}
+ body.home #bf .btn-ac{font-size:.52rem;padding:.4rem 1rem}
+ #bm{font-size:.62rem}
+ #book h2{margin-bottom:1rem!important}
+}
+/* mobile: smaller floating navbar with side gaps */
+@media(max-width:575px){
+ .navbar{width:calc(100% - 3rem);margin-top:.5rem;padding:.12rem .25rem}
+ .navbar>.container{padding:0 .4rem}
+ .brand-logo{height:20px;min-width:34px}
+ .navbar .nav-link{padding:.35rem .42rem}
+ .navbar .ico{width:16px;height:16px}
+ #themeBtn{width:28px;height:28px;font-size:.8rem}
+}
+/* tablet: smaller content */
+@media(min-width:576px) and (max-width:991px){
+ section{padding:3.5rem 0}
+ .navbar{width:min(720px,calc(100% - 3rem))}
+ .brand-logo{height:26px}
+ .navbar .nav-link{font-size:.6rem;padding:.4rem .75rem}
+ /* hero */
+ .hero .logo{width:min(34vw,240px)}
+ body.home h1{font-size:clamp(1.3rem,3.4vw,1.9rem);margin:1rem 0}
+ body.home .tag{font-size:.56rem;letter-spacing:.2em;margin-bottom:1.3rem}
+ body.home .btn-ac{font-size:.58rem;padding:.5rem 1.3rem}
+ .scroll i{height:40px}
+ /* headings */
+ body.home h2{font-size:.95rem;letter-spacing:.14em}
+ body.home .eyebrow{font-size:.55rem}
+ /* what I do */
+ .plx{min-height:auto;padding:4.5rem 0}
+ body.home .plx h2{font-size:1.05rem;max-width:460px}
+ .plx-card{padding:1rem .8rem}
+ .plx-card b{font-size:.64rem}
+ .plx-card p{font-size:.7rem}
+ /* about */
+ #about p{font-size:.8rem}
+ #about .about-lead{font-size:.9rem}
+ .about-photo img{max-height:36vh;max-width:50vw}
+ /* booking form */
+ body.home #bf{max-width:420px;margin:0 auto}
+ body.home #bf .form-control,body.home #bf .form-select{font-size:.78rem;padding:.4rem .1rem}
+ body.home #bf textarea.form-control{height:4.5rem}
+ body.home #bf .btn-ac{font-size:.56rem;padding:.45rem 1.2rem}
+ /* footer */
+ .foot{padding:2.2rem 1rem 1.8rem}
+ .foot .copy{font-size:.62rem}
+ .foot-social a{font-size:.6rem}
+}
+/* tablet (576-767px): consistent, smaller icons */
+@media(min-width:576px) and (max-width:767px){
+ body.home .foot-btns .btn-ac{width:38px;height:38px;padding:0}
+ .foot-social a{width:38px;height:38px}
+ .foot .ico,.navbar .ico{width:17px;height:17px}
+ .navbar .nav-link{padding:.4rem .55rem}
+ #themeBtn{width:30px;height:30px}
+}
+/* about photo: full photo instead of a cut-out */
+.about-photo::before{display:none}
+.about-photo img{border-radius:18px;box-shadow:0 20px 50px color-mix(in srgb,#000 35%,transparent)}
