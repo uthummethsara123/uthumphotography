@@ -1,14 +1,17 @@
 (()=>{const d=document,b=d.body,rm=matchMedia('(prefers-reduced-motion:reduce)').matches,i=d.getElementById('intro');
 const ready=()=>b.classList.add('ready');
 const open=()=>{i.classList.add('out');setTimeout(()=>i.remove(),1100)};
+const yr=d.getElementById('yr');if(yr)yr.textContent=new Date().getFullYear();
 if(rm||d.documentElement.classList.contains('seen')||!i){i&&i.remove();ready()}
 else{
  let skipped=false;i.onclick=()=>{skipped=true;open();ready()};
- const fb=[{url:'img/me.webp',width:439,height:765}];
- const get=()=>{try{return Promise.resolve(sb.from('photos').select('url,width,height').limit(40)).then(r=>r.data).catch(()=>null)}catch(e){return Promise.resolve(null)}};
- Promise.race([get(),new Promise(r=>setTimeout(()=>r(null),700))]).then(data=>{
+ const KEY='uthPh',cached=()=>{try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}};
+ const get=()=>{try{return Promise.resolve(sb.from('photos').select('url,width,height').limit(60)).then(r=>{const x=(r.data||[]).filter(p=>p.width&&p.height);if(x.length){try{localStorage.setItem(KEY,JSON.stringify(x))}catch(e){}}return x.length?x:null}).catch(()=>null)}catch(e){return Promise.resolve(null)}};
+ const c=cached(),fresh=get();
+ Promise.race([c&&c.length?Promise.resolve(c):fresh,new Promise(r=>setTimeout(()=>r(null),1400))]).then(data=>{
   if(skipped||!i.isConnected)return;
-  let ph=(data||[]).filter(x=>x.width&&x.height).sort(()=>Math.random()-.5).slice(0,12);if(!ph.length)ph=fb;
+  const ph=(data||[]).sort(()=>Math.random()-.5).slice(0,12);
+  if(!ph.length){const t=[setTimeout(()=>i.classList.add('l'),100),setTimeout(open,2300),setTimeout(ready,2600)];i.onclick=()=>{t.forEach(clearTimeout);open();ready()};return}
   ph.forEach(p=>{new Image().src=p.url});
   const reels=i.querySelector('.reels'),W=innerWidth,H=innerHeight,cw=Math.max(140,Math.min(260,W*.17)),cols=Math.ceil(W/cw),iw=cw-48;
   reels.style.setProperty('--cw',cw+'px');
@@ -26,8 +29,8 @@ const plx=d.querySelector('.plx'),pbg=plx&&plx.querySelector('.plx-bg'),plxc=plx
 const pu=()=>{if(!plx||rm)return;const r=plx.getBoundingClientRect(),c=r.top+r.height/2-innerHeight/2;pbg.style.setProperty('--pp',(c*-.14)+'px');plxc.style.transform=`translate3d(0,${c*.06}px,0)`};
 pu();addEventListener('resize',pu);
 if(plx){Promise.resolve(sb.from('photos').select('url,width,height').limit(200)).then(({data})=>{
-let p=(data||[]).filter(x=>x.width&&x.height&&x.width>=x.height*.98);
-p=p.sort(()=>Math.random()-.5).slice(0,15);if(!p.length)return;
+ let p=(data||[]).filter(x=>x.width&&x.height&&x.width>=x.height*.98);
+ p=p.sort(()=>Math.random()-.5).slice(0,15);if(!p.length)return;
  const A=d.createElement('div'),B=d.createElement('div');A.className=B.className='s';pbg.append(A,B);
  let cur=-1,on=A,off=B,timer;
  const next=()=>{let n;do{n=Math.floor(Math.random()*p.length)}while(p.length>1&&n===cur);cur=n;const u=p[n].url,im=new Image();im.onload=()=>{off.style.backgroundImage=`url("${u}")`;off.classList.add('on');on.classList.remove('on');[on,off]=[off,on]};im.src=u};
