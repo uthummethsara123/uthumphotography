@@ -1,0 +1,10 @@
+(()=>{const r=document.documentElement;
+addEventListener('pointermove',e=>{r.style.setProperty('--mx',e.clientX+'px');r.style.setProperty('--my',e.clientY+'px')},{passive:true});
+let tk=0;addEventListener('scroll',()=>{if(tk)return;tk=requestAnimationFrame(()=>{tk=0;r.style.setProperty('--sy',scrollY)})},{passive:true});
+const nav=document.querySelector('.navbar'),ul=document.querySelector('#n ul');
+if(nav)nav.addEventListener('pointermove',e=>nav.style.setProperty('--nx',(e.clientX-nav.getBoundingClientRect().left)+'px'));
+if(!ul)return;const p=document.createElement('i');p.className='nav-pill';ul.prepend(p);
+ul.addEventListener('pointerover',e=>{const a=e.target.closest('.nav-link');if(!a)return;const was=p.style.opacity==='1';
+ if(!was)p.style.transition='none';p.style.width=a.offsetWidth+'px';p.style.height=a.offsetHeight+'px';p.style.transform=`translate(${a.offsetLeft}px,${a.offsetTop}px)`;
+ if(!was){p.offsetWidth;p.style.transition=''}p.style.opacity=1});
+ul.addEventListener('pointerleave',()=>p.style.opacity=0)})();
