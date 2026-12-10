@@ -22,7 +22,7 @@ for(let i=photos.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[phot
  const st=$('#strip');
  if(st){const h=photos.slice(0,14).map(p=>`<div class="protect"><img loading="lazy" src="${p.url}" alt=""></div>`).join('');st.innerHTML=h+h}
  const gr=$('#grid');if(!gr)return;
-  let cat='all',n=0;const STEP=12,list=()=>photos.filter(p=>cat=='all'||p.categories.includes(cat));
+  let cat='all',n=0;const STEP=12,list=()=>photos.filter(p=>cat=='all'||(cat=='sale'?p.for_sale:p.categories.includes(cat)));
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -5% 0px'});
  const show=reset=>{if(reset){gr.innerHTML='';n=0}const l=list(),s=l.slice(n,n+STEP);gr.insertAdjacentHTML('beforeend',s.map(card).join(''));[...gr.children].slice(n).forEach(f=>io.observe(f));n+=s.length;$('#more').hidden=n>=l.length};
  show(true);$('#more').onclick=()=>show();
