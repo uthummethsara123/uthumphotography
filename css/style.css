@@ -308,3 +308,73 @@ body.home .form-control,body.home .form-select{font-size:.85rem}
 /* about photo: full photo instead of a cut-out */
 .about-photo::before{display:none}
 .about-photo img{border-radius:18px;box-shadow:0 20px 50px color-mix(in srgb,#000 35%,transparent)}
+/* paint-splash edges on the What I do section */
+.plx{--eh:150px;padding:calc(var(--eh) + 2rem) 0;
+ -webkit-mask-image:url(../img/splash-top.svg),linear-gradient(#000,#000),url(../img/splash-bottom.svg);mask-image:url(../img/splash-top.svg),linear-gradient(#000,#000),url(../img/splash-bottom.svg);
+ -webkit-mask-repeat:repeat-x,no-repeat,repeat-x;mask-repeat:repeat-x,no-repeat,repeat-x;
+ -webkit-mask-size:calc(var(--eh)*10.667) var(--eh),100% calc(100% - var(--eh)*2 + 2px),calc(var(--eh)*10.667) var(--eh);mask-size:calc(var(--eh)*10.667) var(--eh),100% calc(100% - var(--eh)*2 + 2px),calc(var(--eh)*10.667) var(--eh);
+ -webkit-mask-position:center top,0 calc(var(--eh) - 1px),center bottom;mask-position:center top,0 calc(var(--eh) - 1px),center bottom}
+@media(max-width:991px){.plx{--eh:110px}}
+@media(max-width:575px){.plx{--eh:70px}}
+.plx::before{background:linear-gradient(rgba(6,8,10,.08) 0,rgba(6,8,10,.58) calc(var(--eh) + 50px),rgba(6,8,10,.5) 50%,rgba(6,8,10,.58) calc(100% - var(--eh) - 50px),rgba(6,8,10,.08) 100%)}
+/* about: details + photo, all screens */
+.about-photo img{width:auto;height:auto;max-width:100%;max-height:80vh;object-fit:contain}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem 2rem;margin:1.8rem 0 0;padding-top:1.4rem;border-top:1px solid color-mix(in srgb,var(--fg) 14%,transparent);text-align:left}
+.facts dt{font-size:.58rem;letter-spacing:.28em;text-transform:uppercase;color:var(--ac);font-weight:400;margin-bottom:.25rem}
+.facts dd{margin:0;font-size:.82rem;line-height:1.5}
+.facts .wide{grid-column:1/-1}
+.awards{list-style:none;margin:0;padding:0}
+.awards li{padding:.3rem 0;font-size:.82rem;line-height:1.5}
+.awards a{color:inherit;text-decoration:underline;text-decoration-color:var(--ac);text-underline-offset:3px}
+@media(max-width:991px){
+ .about-photo img{width:min(46vw,300px);max-height:none}
+ .facts{text-align:center}
+ .facts dd,.awards li{font-size:.76rem}
+}
+@media(max-width:575px){
+ .about-photo img{width:min(58vw,230px)}
+ .facts{grid-template-columns:1fr;gap:.7rem;margin-top:1.1rem;padding-top:.9rem}
+ .facts dt{font-size:.48rem;letter-spacing:.22em;margin-bottom:.15rem}
+ .facts dd,.awards li{font-size:.62rem;line-height:1.45}
+ .awards li{padding:.2rem 0}
+ #about p{font-size:.64rem}
+}
+/* about: photo on the left, text on the right (phone + tablet) */
+@media(max-width:991px){
+ #about .row{flex-wrap:nowrap;--bs-gutter-x:1.4rem;--bs-gutter-y:0}
+ #about .col-lg-5{flex:0 0 auto;width:34%}
+ #about .col-lg-7{flex:1 1 0;width:auto;min-width:0}
+ #about .col-lg-5,#about .col-lg-7{text-align:left}
+ #about .about-photo{width:100%;margin:0}
+ #about .about-photo img{width:100%;max-width:100%;max-height:none;border-radius:12px}
+ #about h2{margin-bottom:.6rem!important}
+ .facts{text-align:left}
+}
+@media(min-width:576px) and (max-width:991px){
+ #about .col-lg-5{width:36%}
+ .facts{grid-template-columns:1fr 1fr}
+}
+@media(max-width:575px){
+ #about .row{--bs-gutter-x:.8rem}
+ #about .col-lg-5{width:33%}
+ #about .eyebrow{font-size:.48rem;margin-bottom:.4rem}
+ body.home #about h2{font-size:.8rem;letter-spacing:.1em;margin-bottom:.4rem!important}
+ #about p{font-size:.62rem;line-height:1.5;margin-bottom:.6rem}
+ #about .about-lead{font-size:.7rem}
+ .facts{grid-template-columns:1fr;gap:.6rem;margin-top:.8rem;padding-top:.7rem}
+ .facts dt{font-size:.45rem}
+ .facts dd,.awards li{font-size:.58rem;line-height:1.45}
+}
+/* about (phone + tablet): photo level with the name, details full width below */
+@media(max-width:991px){
+ #about .row{display:grid!important;grid-template-columns:36% 1fr;column-gap:1.4rem;row-gap:0;margin:0;--bs-gutter-x:0;--bs-gutter-y:0;align-items:start!important}
+ #about .row>.col-lg-5{grid-column:1;grid-row:2 / span 4;width:auto;max-width:none;padding:0;margin:0;flex:none}
+ #about .row>.col-lg-7{display:contents}
+ #about .row>.col-lg-7>*{grid-column:2}
+ #about .row>.col-lg-7>.facts{grid-column:1 / -1;margin-top:1.2rem;grid-template-columns:1fr 1fr;gap:.9rem 1.6rem;text-align:left}
+ #about .facts .wide{grid-column:1 / -1}
+}
+@media(max-width:575px){
+ #about .row{grid-template-columns:33% 1fr;column-gap:.8rem}
+ #about .row>.col-lg-7>.facts{margin-top:.9rem;gap:.7rem 1rem}
+}
