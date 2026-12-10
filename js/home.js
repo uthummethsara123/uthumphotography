@@ -29,12 +29,20 @@ const plx=d.querySelector('.plx'),pbg=plx&&plx.querySelector('.plx-bg'),plxc=plx
 const pu=()=>{if(!plx||rm)return;const r=plx.getBoundingClientRect(),c=r.top+r.height/2-innerHeight/2;pbg.style.setProperty('--pp',(c*-.14)+'px');plxc.style.transform=`translate3d(0,${c*.06}px,0)`};
 pu();addEventListener('resize',pu);
 if(plx){Promise.resolve(sb.from('photos').select('url,width,height').limit(200)).then(({data})=>{
- let p=(data||[]).filter(x=>x.width&&x.height&&x.width>=x.height*.98);
- p=p.sort(()=>Math.random()-.5).slice(0,15);if(!p.length)return;
+ const all=(data||[]).filter(x=>x.width&&x.height).map(x=>({u:x.url,r:x.width/x.height}));
+ if(!all.length)return;
+ const near=(r,t,e)=>Math.abs(r-t)<e,mq=matchMedia('(max-width:575px)');
+ const pick=()=>{
+  let p=mq.matches?all.filter(x=>near(x.r,1,.08)||near(x.r,3/4,.06)||near(x.r,9/16,.05)):all.filter(x=>near(x.r,16/9,.12)||near(x.r,4/3,.1));
+  if(!p.length)p=mq.matches?all.filter(x=>x.r<=1.02):all.filter(x=>x.r>=1.02);
+  return p.sort(()=>Math.random()-.5).slice(0,15)};
+ let p=pick();
  const A=d.createElement('div'),B=d.createElement('div');A.className=B.className='s';pbg.append(A,B);
  let cur=-1,on=A,off=B,timer;
- const next=()=>{let n;do{n=Math.floor(Math.random()*p.length)}while(p.length>1&&n===cur);cur=n;const u=p[n].url,im=new Image();im.onload=()=>{off.style.backgroundImage=`url("${u}")`;off.classList.add('on');on.classList.remove('on');[on,off]=[off,on]};im.src=u};
- next();if(rm)return;
+ const next=()=>{if(!p.length)return;let n;do{n=Math.floor(Math.random()*p.length)}while(p.length>1&&n===cur);cur=n;const u=p[n].u,im=new Image();im.onload=()=>{off.style.backgroundImage=`url("${u}")`;off.classList.add('on');on.classList.remove('on');[on,off]=[off,on]};im.src=u};
+ next();
+ mq.addEventListener('change',()=>{p=pick();cur=-1;next()});
+ if(rm)return;
  new IntersectionObserver(es=>es.forEach(e=>{clearInterval(timer);if(e.isIntersecting)timer=setInterval(next,2000)})).observe(plx);
 }).catch(()=>{})}
 const img=d.querySelector('.about-photo img');let tk=0;
