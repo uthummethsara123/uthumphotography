@@ -3,7 +3,16 @@
 <div id="app" hidden><div class="d-flex justify-content-between mb-4"><h2>Dashboard</h2><div><button id="themeBtn" class="btn btn-sm">&#9680;</button> <button id="out" class="btn btn-sm">Sign out</button> <a href="index.html" class="btn btn-sm">Site</a></div></div>
 <ul class="nav nav-tabs mb-4"><li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#t1">Bookings</button></li><li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#t2">Comments</button></li><li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#t3">Photos &amp; likes</button></li><li class="nav-item"><button id="ordTab" class="nav-link" data-bs-toggle="tab" data-bs-target="#t4">Orders</button></li></ul>
 <div class="tab-content"><div class="tab-pane show active" id="t1"></div><div class="tab-pane" id="t2"></div>
-<div class="tab-pane" id="t3"><form id="up" class="row g-2 mb-4"><div class="col-md-5"><input id="files" type="file" accept="image/*" multiple required class="form-control"></div><div class="col-md-4"><div id="cat" class="small"></div></div><div class="col-md-3"><button class="btn btn-ac">Upload</button> <span id="us"></span></div></form><div id="ph" class="row g-3"></div></div>
+<div class="tab-pane" id="t3"><form id="up" class="row g-2 mb-4"><div class="col-md-5"><input id="files" type="file" accept="image/*" multiple required class="form-control"></div><div class="col-md-4"><div id="cat" class="small"></div></div><div class="col-md-3"><button class="btn btn-ac">Upload</button> <span id="us"></span></div></form><div id="bulk" class="d-flex flex-wrap align-items-center gap-2 mb-3">
+<button id="selAll" type="button" class="btn btn-sm">Select all</button>
+<button id="selNone" type="button" class="btn btn-sm">Clear</button>
+<span id="selN" class="small opacity-75 me-2">0 selected</span>
+<input id="bkp" type="number" min="0" step="0.01" class="form-control form-control-sm" placeholder="Price" style="width:110px">
+<select id="bkc" class="form-select form-select-sm" style="width:90px"><option>LKR</option><option>USD</option></select>
+<button id="bOn" type="button" class="btn btn-ac btn-sm">Set price &amp; put on sale</button>
+<button id="bOff" type="button" class="btn btn-sm">Take off sale</button>
+</div>
+<div id="ph" class="row g-3"></div></div>
 <div class="tab-pane" id="t4"></div></div></div></div>
 <div class="modal fade" id="em2" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content p-4" style="max-height:92vh;overflow:auto"><img id="ei" class="w-100 mb-3" style="max-height:30vh;object-fit:contain"><input id="et" class="form-control mb-3" placeholder="Title" maxlength="120"><div id="ec" class="small mb-3"></div>
 <hr class="my-2"><div class="small mb-2 opacity-75">Selling</div>
