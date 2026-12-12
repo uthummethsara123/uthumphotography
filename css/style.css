@@ -117,7 +117,6 @@ html::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .nav-pill{position:absolute;left:0;top:0;opacity:0;pointer-events:none;border-radius:999px;background:color-mix(in srgb,var(--fg) 10%,transparent);box-shadow:inset 0 1px 0 var(--glass-hi);transition:transform .45s cubic-bezier(.2,.7,.2,1),width .45s,height .45s,opacity .3s}
 @media(max-width:767px){.nav-pill{display:none}}
 #themeBtn{width:34px;height:34px;padding:0;border-radius:50%;border:1px solid var(--glass-bd);color:var(--fg)}
-[data-bs-theme=dark] .navbar-toggler-icon{filter:invert(1)}
 
 /* mobile + tablet */
 .ico{display:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
@@ -379,7 +378,6 @@ body.home .form-control,body.home .form-select{font-size:.85rem}
  #about .row>.col-lg-7>.facts{margin-top:.9rem;gap:.7rem 1rem}
 }
 /* shop */
-.sale-tag{position:absolute;top:8px;left:8px;z-index:2;padding:.18rem .55rem;border-radius:999px;font-size:.6rem;letter-spacing:.12em;color:var(--fg);background:var(--glass-bg);border:1px solid var(--glass-bd);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);pointer-events:none}
 .buy{display:flex;align-items:center;justify-content:space-between;gap:.8rem;margin:0 0 1rem;padding:.7rem .8rem;border:1px solid var(--glass-bd);border-radius:12px;background:var(--glass-bg)}
 .buy[hidden],.chip[hidden]{display:none}
 .buy-price{font-size:1.05rem;font-weight:300;letter-spacing:.04em}
@@ -392,8 +390,6 @@ body.home .form-control,body.home .form-select{font-size:.85rem}
 /* admin edit window: keep the Save button whole and centered */
 #em2 .modal-content>*{flex-shrink:0}
 #em2 #es{align-self:center;min-width:170px}
-/* nav Buy link */
-.navbar .nav-link.nav-buy{color:var(--ac);opacity:1}
 /* mobile nav: even icon spacing */
 @media(max-width:767px){
  .navbar-nav{gap:0;justify-content:flex-end}
@@ -425,3 +421,67 @@ body.home .form-control,body.home .form-select{font-size:.85rem}
  #lb #cf .form-control{font-size:.75rem;padding:.3rem .1rem}
  #lb #cf textarea{height:2.6rem}
 }
+
+/* ===== nav: active section, toggle button, mobile morph ===== */
+#n .nav-link.active{color:var(--ac)!important;opacity:1}
+
+/* toggle button: 3 lines that turn into a cross */
+.navbar-toggler{color:var(--fg)!important;border:0!important;box-shadow:none!important}
+.bars{position:relative;display:block;width:18px;height:14px}
+.bars i{position:absolute;left:0;width:100%;height:2px;border-radius:2px;background:currentColor;transition:top .65s cubic-bezier(.65,0,.35,1),transform .65s cubic-bezier(.65,0,.35,1),opacity .3s}
+.bars i:nth-child(1){top:0}
+.bars i:nth-child(2){top:6px}
+.bars i:nth-child(3){top:12px}
+.navbar.open .bars i:nth-child(1){top:6px;transform:rotate(45deg)}
+.navbar.open .bars i:nth-child(2){opacity:0}
+.navbar.open .bars i:nth-child(3){top:6px;transform:rotate(-45deg)}
+
+.tg{display:inline-block}
+.tlbl{display:none}
+#themeBtn,#themeBtn:hover,#themeBtn:focus,#themeBtn:focus-visible,#themeBtn:active{outline:0!important;box-shadow:none!important;-webkit-tap-highlight-color:transparent}
+
+@media (max-width:767px){
+  .navbar>.container{display:flex;flex-wrap:wrap;align-items:center;padding:.45rem .6rem .45rem .9rem}
+  .navbar-brand{order:1;margin:0 auto 0 0;padding:0}
+
+  /* closed: logo, icons in one row, small toggle button */
+  #n{order:2;display:flex!important;flex-basis:auto!important;flex-grow:0;height:auto!important}
+  #n .navbar-nav{flex-direction:row;align-items:center;gap:.1rem;margin:0!important}
+  #n .nav-link{display:flex!important;align-items:center;padding:.4rem!important}
+  #n .nav-link .ico{display:block!important;width:18px!important;height:18px!important}
+  #n .nav-link .lbl{display:none!important}
+  #n .nav-pill{display:none!important}
+  #n .btn{padding:.2rem .4rem}
+  .navbar-toggler{order:3;display:flex!important;align-items:center;justify-content:center;width:34px;height:34px;padding:0;margin-left:.2rem}
+
+  /* open: logo + cross on top, icons in a column with the name on the right */
+  .navbar.open{border-radius:26px}
+  .navbar.anim{overflow:hidden}
+  .navbar.wide #n{order:4;flex-basis:100%!important;padding:.7rem 0 .3rem}
+  .navbar.wide #n .navbar-nav{flex-direction:column;align-items:stretch;gap:.15rem;width:100%}
+  .navbar.wide #n .nav-link{flex-direction:row;justify-content:flex-start;gap:1rem;padding:.7rem .6rem!important;width:100%}
+  .navbar.wide #n .nav-link .ico{order:1;flex:none;width:22px!important;height:22px!important}
+  .navbar.wide #n .nav-link .lbl{order:2;display:block!important;font-size:.8rem;letter-spacing:.12em}
+
+  /* theme row: same look as the other rows, no highlight */
+  .navbar.wide #themeBtn{display:flex;align-items:center;gap:1rem;width:100%;height:auto;justify-content:flex-start;padding:.7rem .6rem;line-height:1;font-size:1.15rem;border:0!important;border-radius:0;background:none!important}
+  .navbar.wide .tlbl{display:inline;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase}
+  #themeBtn:hover,#themeBtn:focus,#themeBtn:focus-visible,#themeBtn:active{background:none!important;border-color:transparent!important}
+}
+
+/* mobile: smaller Buy section */
+@media (max-width:575px){
+  #shop{padding-top:3rem;padding-bottom:3rem}
+  #shop h2{font-size:1.35rem;line-height:1.3;margin-bottom:.6rem}
+  #shop .eyebrow{font-size:.7rem}
+  #shop .lead-s{font-size:.85rem;line-height:1.5;margin-bottom:1rem}
+  #shop .shop-steps{gap:.6rem}
+  #shop .shop-steps>div{padding:.65rem .8rem}
+  #shop .shop-steps b{font-size:.8rem}
+  #shop .shop-steps span{font-size:.78rem;line-height:1.45}
+  #shop .btn{font-size:.85rem;padding:.45rem 1rem}
+}
+/* admin: bulk select */
+.pk .pick{position:absolute;top:8px;left:8px;z-index:2;width:1.3rem;height:1.3rem;cursor:pointer}
+.pk .pick:checked+img{outline:3px solid var(--ac);outline-offset:-3px}
+#bulk{position:sticky;top:0;z-index:5;padding:.6rem 0;background:var(--bg)}
