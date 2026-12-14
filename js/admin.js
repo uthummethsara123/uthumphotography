@@ -10,6 +10,7 @@ const fmt=(v,c)=>{try{return new Intl.NumberFormat('en',{style:'currency',curren
 const mb=n=>(n/1048576).toFixed(1)+' MB',dt=s=>new Date(s).toLocaleString();
 const del=(t,id,x='')=>`<button class="btn btn-sm text-danger" data-del="${t}:${id}${x}">Delete</button>`;
 $('#cat').innerHTML=boxes(['events']);
+const rz=async(bm,max,q)=>{const k=Math.min(1,max/Math.max(bm.width,bm.height)),w=Math.round(bm.width*k),h=Math.round(bm.height*k),cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.getContext('2d').drawImage(bm,0,0,w,h);return new Promise(r=>cv.toBlob(r,'image/webp',q))};
 let PH=[],FILES={},eid;const SEL=new Set();const md=new bootstrap.Modal('#em2');
 async function init(){const{data:{session}}=await sb.auth.getSession();L.hidden=!!session;A.hidden=!session;if(session)load()}
 $('#lf').onsubmit=async e=>{e.preventDefault();const{error}=await sb.auth.signInWithPassword({email:$('#em').value,password:$('#pw').value});if(error)$('#le').textContent=error.message;else init()};
@@ -21,14 +22,14 @@ async function load(){
  const P=Object.fromEntries((p.data||[]).map(x=>[x.id,x]));
  $('#t1').innerHTML=`<div class="table-responsive"><table class="table"><thead><tr><th>When</th><th>Name</th><th>Contact</th><th>Event</th><th>Message</th><th></th></tr></thead><tbody>${(b.data||[]).map(x=>`<tr><td>${dt(x.created_at)}</td><td>${esc(x.name)}</td><td>${esc(x.email)}<br>${esc(x.phone)}</td><td>${esc(x.event_type)}<br>${esc(x.event_date)}</td><td>${esc(x.message)}</td><td>${del('bookings',x.id)}</td></tr>`).join('')||'<tr><td colspan=6>No bookings yet</td></tr>'}</tbody></table></div>`;
  $('#t2').innerHTML=(c.data||[]).map(x=>`<div class="d-flex gap-3 mb-3 align-items-center">${P[x.photo_id]?`<img src="${P[x.photo_id].url}" height="60">`:''}<div class="flex-grow-1"><b>${esc(x.name)}</b> <small class="opacity-50">${dt(x.created_at)}</small><br>${esc(x.body)}</div>${del('comments',x.id)}</div>`).join('')||'No comments yet';
- $('#ph').innerHTML=(p.data||[]).map(x=>`<div class="col-6 col-md-3 col-lg-2"><div class="pk position-relative"><input type="checkbox" class="form-check-input pick" data-pick="${x.id}" ${SEL.has(x.id)?'checked':''}><img src="${x.url}" class="w-100 mb-1" data-pickimg="${x.id}" style="cursor:pointer"></div><small>&#9829; ${n[x.id]||0} &middot; ${(x.categories||[]).map(k=>CATS[k]).join(', ')}</small><div class="small">${esc(x.title)||'<i class="opacity-50">No title</i>'}</div><div class="small ${x.for_sale?'text-success':'opacity-50'}">${x.for_sale?'For sale '+fmt(x.price,x.currency):FILES[x.id]?'Clean file ready':'Not for sale'}</div><button class="btn btn-sm" data-edit="${x.id}">Edit</button>${del('photos',x.id,':'+x.path)}</div>`).join('');
- PH=p.data||[];[...SEL].forEach(id=>{if(!P[id])SEL.delete(id)});selUI();
+ $('#ph').innerHTML=(p.data||[]).map(x=>`<div class="col-6 col-md-3 col-lg-2"><div class="pk position-relative"><input type="checkbox" class="form-check-input pick" data-pick="${x.id}" ${SEL.has(x.id)?'checked':''}><img src="${x.thumb||x.url}" class="w-100 mb-1" data-pickimg="${x.id}" style="cursor:pointer"></div><small>&#9829; ${n[x.id]||0} &middot; ${(x.categories||[]).map(k=>CATS[k]).join(', ')}</small><div class="small">${esc(x.title)||'<i class="opacity-50">No title</i>'}</div><div class="small ${x.for_sale?'text-success':'opacity-50'}">${x.for_sale?'For sale '+fmt(x.price,x.currency):FILES[x.id]?'Clean file ready':'Not for sale'}</div><button class="btn btn-sm" data-edit="${x.id}">Edit</button>${del('photos',x.id,':'+x.path)}</div>`).join('');
+ PH=p.data||[];[...SEL].forEach(id=>{if(!P[id])SEL.delete(id)});selUI();thUI();
  const ord=o.data||[],pend=ord.filter(x=>x.status=='pending').length;
  $('#ordTab').textContent='Orders'+(pend?` (${pend})`:'');
  $('#t4').innerHTML=`<div class="table-responsive"><table class="table align-middle"><thead><tr><th>When</th><th>Buyer</th><th>Photo</th><th>Price</th><th>Status</th><th></th></tr></thead><tbody>${ord.map(x=>`<tr><td>${dt(x.created_at)}<div class="small opacity-50">#${x.id.slice(0,8).toUpperCase()}</div></td><td>${esc(x.buyer_name)}<br>${esc(x.buyer_email)}<br>${esc(x.buyer_phone)}${x.note?`<div class="small opacity-75">${esc(x.note)}</div>`:''}</td><td>${P[x.photo_id]?`<img src="${P[x.photo_id].url}" height="48"> `:''}${esc(x.photo_title)||'<i class="opacity-50">deleted photo</i>'}</td><td>${fmt(x.price,x.currency)}</td><td><select class="form-select form-select-sm" data-st="${x.id}">${['pending','paid','delivered','cancelled'].map(s=>`<option${x.status==s?' selected':''}>${s}</option>`).join('')}</select></td><td class="text-nowrap">${FILES[x.photo_id]?`<button class="btn btn-sm" data-link="${x.photo_id}">Copy download link</button>`:''}${del('orders',x.id)}</td></tr>`).join('')||'<tr><td colspan=6>No orders yet</td></tr>'}</tbody></table></div>`;
 }
 document.addEventListener('click',async e=>{const d=e.target.dataset.del;if(!d)return;const[t,id,path]=d.split(':');if(!await ask(...(WHAT[t]||['Delete?','This cannot be undone.'])))return;
- if(path){await sb.storage.from('photos').remove([path]);const f=FILES[id];if(f)await sb.storage.from('originals').remove([f.path])}
+ if(path){await sb.storage.from('photos').remove([path,'t/'+path]);const f=FILES[id];if(f)await sb.storage.from('originals').remove([f.path])}
  await sb.from(t).delete().eq('id',id);toast('Deleted');load()});
 document.addEventListener('click',e=>{const id=e.target.dataset.edit;if(!id)return;const x=PH.find(p=>p.id==id);eid=id;
  $('#ei').src=x.url;$('#et').value=x.title||'';$('#ec').innerHTML=boxes(x.categories);$('#ep').value=x.price??'';$('#ecur').value=x.currency||'LKR';$('#esale').checked=!!x.for_sale;$('#ef').value='';
@@ -59,10 +60,20 @@ $('#up').onsubmit=async e=>{e.preventDefault();const fs=[...$('#files').files];l
   const blob=await new Promise(r=>cv.toBlob(r,'image/webp',.82)),path=crypto.randomUUID()+'.webp';
   const u=await sb.storage.from('photos').upload(path,blob,{contentType:'image/webp',cacheControl:'31536000'});
   if(u.error){msg('error','Upload failed',u.error.message);break}
-  const r=await sb.from('photos').insert({url:sb.storage.from('photos').getPublicUrl(path).data.publicUrl,path,categories:cats,title:'',width:w,height:h});
+  let thumb=null;try{const tb=await rz(bm,900,.78),tp='t/'+path,tu=await sb.storage.from('photos').upload(tp,tb,{contentType:'image/webp',cacheControl:'31536000'});if(!tu.error)thumb=sb.storage.from('photos').getPublicUrl(tp).data.publicUrl}catch(_){}
+  const r=await sb.from('photos').insert({url:sb.storage.from('photos').getPublicUrl(path).data.publicUrl,path,categories:cats,title:'',width:w,height:h,thumb});
   if(r.error){msg('error','Database error',r.error.message);break}}
  $('#us').textContent='';$('#files').value='';toast(fs.length>1?fs.length+' photos uploaded':'Photo uploaded');load()};
- /* ---- bulk select + price ---- */
+/* ---- thumbnails ---- */
+const noThumb=()=>PH.filter(p=>!p.thumb);
+function thUI(){const n=noThumb().length;$('#thbar').hidden=!n;$('#thn').textContent=n+' photo'+(n>1?'s':'')+' without a fast thumbnail'}
+$('#mkThumbs').onclick=async e=>{const b=e.target,list=noThumb();if(!list.length)return;b.disabled=true;let i=0,fail=0;
+ for(const p of list){$('#thn').textContent=`Making thumbnails ${++i}/${list.length}`;
+  try{const bl=await(await fetch(p.url)).blob(),bm=await createImageBitmap(bl),tb=await rz(bm,900,.78),tp='t/'+p.path;
+   const u=await sb.storage.from('photos').upload(tp,tb,{contentType:'image/webp',cacheControl:'31536000',upsert:true});if(u.error)throw u.error;
+   const r=await sb.from('photos').update({thumb:sb.storage.from('photos').getPublicUrl(tp).data.publicUrl}).eq('id',p.id);if(r.error)throw r.error}catch(err){fail++}}
+ b.disabled=false;toast(fail?`Done, ${fail} failed`:'Thumbnails ready',fail?'warning':'success');load()};
+/* ---- bulk select + price ---- */
 const selUI=()=>{$('#selN').textContent=SEL.size+' selected'};
 document.addEventListener('change',e=>{const id=e.target.dataset.pick;if(!id)return;e.target.checked?SEL.add(id):SEL.delete(id);selUI()});
 document.addEventListener('click',e=>{const id=e.target.dataset.pickimg;if(!id)return;const c=document.querySelector(`[data-pick="${id}"]`);if(!c)return;c.checked=!c.checked;c.dispatchEvent(new Event('change',{bubbles:true}))});
