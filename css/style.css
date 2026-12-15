@@ -157,8 +157,8 @@ body.home .plx h2{font-size:clamp(1.1rem,2.6vw,1.9rem);text-transform:none;lette
 @media(max-width:575px){.plx{padding:4.5rem 0}.plx-card{padding:1rem .7rem}.plx-card b{letter-spacing:.14em;font-size:.68rem}.plx-card p{font-size:.76rem}}
 
 /* grid sizes: phone / tablet / desktop */
-.grid{--h:330px;gap:6px}
-@media(max-width:991px){.grid{--h:220px}}
+.grid{--h:270px;gap:6px}
+@media(max-width:991px){.grid{--h:200px}}
 @media(max-width:575px){.grid{--h:95px;gap:3px}}
 /* smaller text, main page */
 body.home h1{font-size:clamp(1.5rem,4vw,3rem)}
@@ -469,18 +469,6 @@ body.home .form-control,body.home .form-select{font-size:.85rem}
   #themeBtn:hover,#themeBtn:focus,#themeBtn:focus-visible,#themeBtn:active{background:none!important;border-color:transparent!important}
 }
 
-/* mobile: smaller Buy section */
-@media (max-width:575px){
-  #shop{padding-top:3rem;padding-bottom:3rem}
-  #shop h2{font-size:1.35rem;line-height:1.3;margin-bottom:.6rem}
-  #shop .eyebrow{font-size:.7rem}
-  #shop .lead-s{font-size:.85rem;line-height:1.5;margin-bottom:1rem}
-  #shop .shop-steps{gap:.6rem}
-  #shop .shop-steps>div{padding:.65rem .8rem}
-  #shop .shop-steps b{font-size:.8rem}
-  #shop .shop-steps span{font-size:.78rem;line-height:1.45}
-  #shop .btn{font-size:.85rem;padding:.45rem 1rem}
-}
 
 /* ===== photo viewer: arrows, share ===== */
 #lb .col-lg-8{position:relative}
@@ -594,3 +582,123 @@ html.shut-in::after{content:"";position:fixed;inset:0;z-index:4000;background:va
 
 @media(prefers-reduced-motion:reduce){.snd.wait{animation:none}.vf-box{transition:none}.vf.photo.lock .vf-box{animation:none}#shutter .sh,#shutter .ap{transition:none}}
 @media print{.vf,.snd,.snd-hint,#shutter,#gate{display:none!important}}
+
+/* ===== event albums: cards in Portfolio > Events ===== */
+.albums{max-width:1200px;margin:0 auto 2.2rem}
+.albums h3,.alb-sub{font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;text-align:center;color:var(--ac);font-weight:400;margin:0 0 1.1rem}
+.alb-sub{margin-top:2.4rem}
+.alb-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
+.alb{position:relative;display:block;flex:0 1 380px;aspect-ratio:4/3;overflow:hidden;border-radius:6px;color:#fff;text-decoration:none;background:#1a1d21}
+.alb .protect,.alb img{width:100%;height:100%;display:block}
+.alb img{object-fit:cover;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.alb:hover img{transform:scale(1.05)}
+.alb::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(0,0,0,.78),rgba(0,0,0,.04) 58%)}
+.alb-tag{position:absolute;top:10px;left:10px;z-index:3;font-size:.55rem;letter-spacing:.22em;text-transform:uppercase;padding:.28rem .65rem;border-radius:999px;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.alb-cap{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:1rem 1.1rem;text-align:left}
+.alb-cap b{display:block;font-weight:300;font-size:1.25rem;letter-spacing:.05em;line-height:1.25}
+.alb-cap span{display:block;margin-top:.3rem;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;opacity:.8}
+@media(max-width:575px){.alb-grid{gap:10px}.alb{flex:1 1 100%;max-width:480px}}
+
+/* ===== album page ===== */
+.alb-page{max-width:1500px;margin:0 auto;padding:7rem 1rem 3rem}
+@media(min-width:768px){.alb-page{padding-left:1.5rem;padding-right:1.5rem}}
+.alb-back{display:inline-block;margin-bottom:1.4rem;font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:inherit;opacity:.7;text-decoration:none}
+.alb-back:hover{opacity:1}
+.alb-head{text-align:center;margin-bottom:2.2rem}
+.alb-head h1{font-size:clamp(1.4rem,4vw,2.4rem);margin-bottom:.5rem}
+.alb-meta{font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;opacity:.65;margin:0}
+.alb-desc{max-width:560px;margin:.9rem auto 0;font-size:.9rem;line-height:1.7;opacity:.85}
+#albLb .modal-dialog{height:100dvh}
+#albLb .modal-content{background:#04070b;border:0;border-radius:0;height:100%}
+#albLb .modal-body{position:relative;height:100%;overflow:hidden}
+.alv-top{position:absolute;left:0;right:0;top:0;z-index:7;display:flex;justify-content:space-between;align-items:center;padding:1.1rem 1.4rem;pointer-events:none}
+.alv-top>*{pointer-events:auto}
+.alv-n{font-size:.72rem;letter-spacing:.32em;color:rgba(255,255,255,.5)}
+.alv-n b{font-weight:400;color:#fff}
+.alv-btns{display:flex;gap:.7rem}
+.alv-b,.alv-arrow{position:relative;display:grid;place-items:center;padding:0;border:1px solid rgba(255,255,255,.3);border-radius:50%;background:rgba(255,255,255,.04);color:#fff;transition:background .3s,border-color .3s}
+.alv-b{width:46px;height:46px}
+.alv-b:hover,.alv-b:focus-visible,.alv-arrow:hover,.alv-arrow:focus-visible{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.7)}
+.alv-tip{position:absolute;top:calc(100% + 8px);right:0;white-space:nowrap;font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ac)}
+.alv-stage{position:absolute;inset:76px 104px 68px}
+.alv-stage .protect{display:block;width:100%;height:100%}
+.alv-stage img{display:block;width:100%;height:100%;object-fit:contain}
+.alv-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:7;width:54px;height:54px}
+.alv-prev{left:26px}.alv-next{right:26px}
+.alv-cap{position:absolute;left:0;right:0;bottom:22px;z-index:6;padding:0 5rem;text-align:center;font-size:.62rem;letter-spacing:.26em;text-transform:uppercase;color:rgba(255,255,255,.5);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.alv-prog{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(255,255,255,.1);z-index:7}
+.alv-prog i{display:block;height:100%;width:0;background:var(--ac);transition:width .35s}
+@media(max-width:767px){
+ .alv-stage{inset:64px 0 58px}
+ .alv-top{padding:.8rem .9rem}
+ .alv-b{width:40px;height:40px}
+ .alv-arrow{width:40px;height:40px;background:rgba(0,0,0,.4)}
+ .alv-prev{left:8px}.alv-next{right:8px}
+ .alv-cap{bottom:16px;font-size:.52rem;padding:0 1rem}
+}
+
+/* ===== client download page ===== */
+.dl-bar{max-width:760px;margin:0 auto 2rem;text-align:center}
+.dl-actions{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap}
+.dl-st{min-height:1.3rem;margin-top:.9rem;font-size:.8rem;opacity:.85}
+.dl-note{font-size:.72rem;opacity:.6;line-height:1.6;margin:.4rem 0 0}
+#dlProg{height:5px;margin-top:1rem}
+.dl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.dl-item{display:flex;flex-direction:column;gap:.3rem;min-width:0}
+.dl-item img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:4px;background:#8883}
+.dl-nm{font-size:.7rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dl-sz{font-size:.6rem;letter-spacing:.14em;opacity:.55}
+.dl-b{align-self:flex-start}
+
+/* ===== admin: albums ===== */
+.al-card{border:1px solid var(--glass-bd);border-radius:8px;background:var(--glass-bg)}
+.al-cov{width:96px;height:72px;flex:none;object-fit:cover;border-radius:4px;background:#8883}
+.al-box{border:1px solid var(--glass-bd);border-radius:8px;padding:.7rem .85rem;font-size:.8rem}
+.al-box code{display:block;margin:.3rem 0 .6rem;font-size:.7rem;word-break:break-all;opacity:.85;color:inherit}
+.al-ph img{aspect-ratio:3/2;object-fit:cover;border-radius:3px;display:block}
+.al-ph .al-badge{position:absolute;top:4px;left:4px;font-size:.55rem;padding:.1rem .45rem;border-radius:999px;background:var(--ac);color:var(--bg)}
+.al-ph-b{display:flex;justify-content:space-between;margin-top:2px}
+.al-ph-b button{border:0;background:none;color:inherit;font-size:.68rem;opacity:.75;padding:0 .15rem}
+.al-ph-b button:hover{opacity:1}
+
+/* ===== Shop section on phones: three small cards in a row, same sizes as the other sections ===== */
+@media(max-width:575px){
+ #shop{padding:3.2rem 0}
+ body.home #shop h2{font-size:.8rem;letter-spacing:.1em;margin-bottom:.5rem}
+ #shop .eyebrow{font-size:.48rem;margin-bottom:.4rem}
+ #shop .lead-s{font-size:.64rem;line-height:1.5;max-width:300px}
+ #shop .shop-steps{grid-template-columns:repeat(3,1fr);gap:.4rem;max-width:none;margin:1rem 0 1.2rem}
+ #shop .shop-steps div{display:block;padding:.65rem .45rem;border-radius:10px;text-align:center}
+ #shop .shop-steps b{font-size:.5rem;letter-spacing:.12em;margin:0 0 .35rem}
+ #shop .shop-steps span{display:block;font-size:.54rem;line-height:1.4}
+ #shop .btn-ac{font-size:.52rem;padding:.45rem 1rem}
+ #shop p.small{font-size:.58rem}
+}
+
+/* ===== album grid: smaller photos so more fit per row ===== */
+#agrid{--h:300px;gap:14px}
+@media(max-width:1199px){#agrid{--h:250px;gap:12px}}
+@media(max-width:991px){#agrid{--h:190px;gap:10px}}
+@media(max-width:767px){#agrid{--h:150px;gap:8px}}
+@media(max-width:575px){#agrid{--h:90px;gap:3px}}
+@media(min-width:1200px){.alb-page{padding-left:2.5rem;padding-right:2.5rem}}
+
+/* ===== share album button ===== */
+.alb-share{display:inline-flex;align-items:center;gap:.55rem;margin-top:1.2rem;padding:.5rem 1.1rem;border:1px solid var(--glass-bd);border-radius:999px;background:var(--glass-bg);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:inherit;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;transition:border-color .3s,color .3s}
+.alb-share:hover,.alb-share:focus-visible{border-color:var(--ac);color:var(--ac)}
+.alb-share svg{flex:none}
+
+/* ===== portfolio category tabs: smaller on phones ===== */
+@media(max-width:575px){.chip{font-size:.52rem;letter-spacing:.1em;padding:.32rem .5rem}}
+
+/* ===== album cards: bigger on PC ===== */
+@media(min-width:992px){.alb{flex-basis:600px}.alb-cap{padding:1.3rem 1.5rem}.alb-cap b{font-size:1.5rem}.alb-cap span{font-size:.68rem}.alb-tag{font-size:.6rem;top:14px;left:14px}}
+@media(min-width:576px) and (max-width:991px){.alb{flex-basis:460px}}
+.albums{margin-bottom:1.8rem}
+.albums .alb-sub{margin-top:2.8rem}
+
+/* ===== album page header ===== */
+.alb-head{margin-bottom:2.8rem}
+.alb-eye{display:block;font-size:.62rem;letter-spacing:.34em;text-transform:uppercase;color:var(--ac);margin-bottom:1rem}
+.alb-head h1{font-size:clamp(1.7rem,4.6vw,3.2rem);font-weight:200;letter-spacing:.08em;margin-bottom:.8rem}
+@media(max-width:575px){.alb-head{margin-bottom:1.8rem}.alb-head h1{font-size:1.3rem}.alb-eye{font-size:.5rem;margin-bottom:.7rem}}
