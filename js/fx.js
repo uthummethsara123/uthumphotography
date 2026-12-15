@@ -122,7 +122,7 @@ if(fine){
  const vf=d.createElement('div');vf.className='vf';vf.setAttribute('aria-hidden','true');vf.innerHTML='<b class="vf-box"><i></i><i></i><i></i><i></i></b><s class="vf-dot"></s>';d.body.appendChild(vf);
  let x=-100,y=-100,tx=-100,ty=-100,raf=0,seen=false,mode='',lastTick=0;
  const FIELD='input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=button]):not([type=submit]):not([type=range]),textarea',
-  PHOTO='.g,.protect,.about-photo',LINK='a,button,.chip,label,summary,select,[role=button]';
+  PHOTO='.g,.protect,.about-photo,.alb',LINK='a,button,.chip,label,summary,select,[role=button]';
  const loop=()=>{x+=(tx-x)*(rm?1:.32);y+=(ty-y)*(rm?1:.32);vf.style.transform=`translate3d(${x}px,${y}px,0)`;raf=(Math.abs(tx-x)>.1||Math.abs(ty-y)>.1)?requestAnimationFrame(loop):0};
  const setMode=m=>{if(m===mode)return;mode=m;r.classList.toggle('vf-field',m=='field');vf.classList.toggle('photo',m=='photo');vf.classList.toggle('link',m=='link');vf.classList.toggle('hide',m=='field');
   if(m=='photo'){vf.classList.remove('lock');void vf.offsetWidth;vf.classList.add('lock');const n=performance.now();if(n-lastTick>180){lastTick=n;S.tick()}}else vf.classList.remove('lock')};
