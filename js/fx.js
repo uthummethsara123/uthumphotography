@@ -90,27 +90,25 @@ paint();d.body.appendChild(sb);
 const hint=d.createElement('div');hint.className='snd-hint';hint.setAttribute('aria-hidden','true');hint.textContent='Tap anywhere to start the music';d.body.appendChild(hint);
 let hintT;function wait(){sb.classList.add('wait');hint.classList.add('show');clearTimeout(hintT);hintT=setTimeout(()=>hint.classList.remove('show'),9000)}
 function calm(){sb.classList.remove('wait');hint.classList.remove('show');clearTimeout(hintT)}
-const unlock=()=>{if(!on)return;const c=ac();if(!c)return;if(c.state=='running')startAmb();else c.resume().then(startAmb).catch(()=>{})};
+let gateUp=false;
+const unlock=()=>{if(!on||gateUp)return;const c=ac();if(!c)return;if(c.state=='running')startAmb();else c.resume().then(startAmb).catch(()=>{})};
 ['pointerdown','mousedown','click','keydown','touchend'].forEach(ev=>addEventListener(ev,unlock,{passive:true}));
 
-/* "Tap to enter": shown on every fresh visit to the home page unless the browser is already letting the music play.
-   One tap unlocks audio and starts the intro (with music and sounds) from the beginning. */
+/* Entry screen: shown on every fresh visit to the home page unless the browser is already letting the music play.
+   Only the two buttons enter the site. Tapping anywhere else does nothing. */
 const gate=cb=>{
  if(!AC){cb();return}
  const c=ac();
  setTimeout(()=>{
   if(on&&c.state=='running'){startAmb();cb();return}
   const g=d.createElement('div');g.id='gate';
-  g.innerHTML='<div class="gin"><img class="ap" src="img/aperture.png" alt=""><button type="button" class="btn btn-ac enter">Tap to enter</button><div class="sub">with sound</div><button type="button" class="nos">Enter without sound</button></div>';
-  d.body.appendChild(g);let done=false,fin=false;
-  const finish=()=>{if(fin)return;fin=true;d.removeEventListener('keydown',kd);g.classList.add('out');setTimeout(()=>g.remove(),800);cb()};
-  const enter=snd=>{if(done)return;done=true;
+  g.innerHTML='<div class="gin"><img class="ap" src="img/aperture.png" alt=""><button type="button" class="btn btn-ac" data-s="1">Enter with sound</button><button type="button" class="btn btn-ac" data-s="0">Enter without sound</button></div>';
+  d.body.appendChild(g);gateUp=true;let done=false,fin=false;
+  const finish=()=>{if(fin)return;fin=true;gateUp=false;g.classList.add('out');setTimeout(()=>g.remove(),800);cb()};
+  const enter=snd=>{if(done)return;done=true;gateUp=false;
    if(snd){on=true;try{localStorage.snd='1'}catch(e){}paint();setTimeout(finish,1500);c.resume().then(()=>{startAmb();S.shutter();finish()}).catch(finish)}
-   else{on=false;try{localStorage.snd='0'}catch(e){}paint();stopAmb(.3);finish()}};
-  const kd=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();enter(true)}};
-  d.addEventListener('keydown',kd);
-  g.querySelector('.nos').onclick=e=>{e.stopPropagation();enter(false)};
-  g.onclick=()=>enter(true);
+   else{on=false;try{localStorage.snd='0'}catch(e){}paint();stopAmb(.3);calm();finish()}};
+  g.querySelectorAll('button[data-s]').forEach(b=>{b.onclick=()=>enter(b.dataset.s=='1')});
  },120)};
 window.FX.gate=gate;window.FX.playing=()=>ambOn;
 d.addEventListener('visibilitychange',()=>{if(d.hidden)stopAmb(.4);else if(on&&ctx&&ctx.state=='running')startAmb()});
