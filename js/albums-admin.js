@@ -33,7 +33,8 @@ async function loadMan(){
 <label class="small opacity-75">Description (optional)</label><textarea id="mX" class="form-control mb-2" rows="2" maxlength="1000">${esc(ALB.description||'')}</textarea>
 <label class="small d-block mb-1"><input type="checkbox" id="mL" ${ALB.listed?'checked':''}> Show in the portfolio (Events section)</label>
 <label class="small d-block mb-2"><input type="checkbox" id="mE" ${s.download_enabled?'checked':''}> Allow the client to download the original photos</label>
-<label class="small opacity-75">External download link (optional, e.g. Google Drive or Dropbox folder)</label><input id="mU" class="form-control mb-3" placeholder="https://..." value="${esc(s.external_url||'')}">
+<label class="small opacity-75">Full album link (public). Shown as the "View full album" button on the album page. Google Drive, Mega, etc.</label><input id="mF" class="form-control mb-2" placeholder="https://..." value="${esc(ALB.full_album_url||'')}">
+<label class="small opacity-75">Client download link (private, optional). Only used on the client's download page.</label><input id="mU" class="form-control mb-3" placeholder="https://..." value="${esc(s.external_url||'')}">
 <button class="btn btn-ac btn-sm" data-al="save">Save details</button></div>
 <div class="col-lg-6"><div class="al-box mb-3"><b>Album page</b> (anyone can view)<code>${esc(aUrl(cur))}</code><button class="btn btn-sm" data-al="cpa">Copy</button> <a class="btn btn-sm" href="${esc(aUrl(cur))}" target="_blank" rel="noopener">Open</a></div>
 <div class="al-box"><b>Client download link</b> (send this only to the client)<code>${esc(dUrl(s.token||''))}</code><button class="btn btn-sm" data-al="cpd">Copy</button> <a class="btn btn-sm" href="${esc(dUrl(s.token||''))}" target="_blank" rel="noopener">Open</a> <button class="btn btn-sm" data-al="regen">Make a new link</button><div class="small opacity-50 mt-2">Originals stored: ${Object.keys(FIL).length} files, ${mbs(bytes)}</div></div></div></div>
@@ -58,10 +59,11 @@ P.addEventListener('click',async e=>{const b=e.target.closest('[data-al]');if(!b
  if(act=='cpd')return copy(dUrl(sec(ALB).token),'Client link');
  if(act=='regen'){if(!await ask('Make a new client link?','The old link will stop working straight away. Anyone using it will need the new one.','Make new link'))return;
   const r=await sb.from('album_secrets').update({token:crypto.randomUUID().replace(/-/g,'')}).eq('album_id',cur);if(r.error)return msg('error','Could not change the link',r.error.message);toast('New link created');return loadMan()}
- if(act=='save'){const title=$('#mT').value.trim(),ext=$('#mU').value.trim();
+ if(act=='save'){const title=$('#mT').value.trim(),ext=$('#mU').value.trim(),full=$('#mF').value.trim();
   if(!title)return msg('warning','Name needed','Give the album an event name.');
-  if(ext&&!/^https:\/\//i.test(ext))return msg('warning','Check the link','The external download link must start with https://');
-  const r1=await sb.from('albums').update({title,event_date:$('#mD').value||null,description:$('#mX').value.trim()||null,listed:$('#mL').checked}).eq('id',cur);
+  if(ext&&!/^https:\/\//i.test(ext))return msg('warning','Check the link','The client download link must start with https://');
+  if(full&&!/^https:\/\//i.test(full))return msg('warning','Check the link','The full album link must start with https://');
+  const r1=await sb.from('albums').update({title,event_date:$('#mD').value||null,description:$('#mX').value.trim()||null,listed:$('#mL').checked,full_album_url:full||null}).eq('id',cur);
   const r2=await sb.from('album_secrets').update({download_enabled:$('#mE').checked,external_url:ext||null}).eq('album_id',cur);
   if(r1.error||r2.error)return msg('error','Could not save',(r1.error||r2.error).message);toast('Album saved');return loadMan()}
  if(act=='cov'){const p=PHS.find(x=>x.id==arg);if(!p)return;const r=await sb.from('albums').update({cover_url:p.url,cover_thumb:p.thumb,cover_w:p.width,cover_h:p.height}).eq('id',cur);if(r.error)return msg('error','Could not set cover',r.error.message);toast('Cover updated');return loadMan()}
