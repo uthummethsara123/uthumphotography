@@ -35,11 +35,12 @@ for(let i=photos.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[phot
  show(true);$('#more').onclick=()=>show();
  document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-c]').forEach(x=>x.classList.remove('active'));b.classList.add('active');cat=b.dataset.c;show(true);paintAlb()});
  const alb=$('#albums'),albg=$('#albg');let albums=[];
+ albg.addEventListener('click',e=>{const a=e.target.closest('.alb');if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.button||!window.AlbumView)return;e.preventDefault();AlbumView.open(a.dataset.id)});
  const adt=d=>d?new Date(d+'T00:00:00').toLocaleDateString('en-GB',{month:'short',year:'numeric'}):'';
  const paintAlb=()=>{const on=cat=='events'&&albums.length>0;alb.hidden=!on;$('#evph').hidden=!(on&&list().length)};
  Promise.resolve(sb.from('albums').select('id,title,event_date,photo_count,cover_url,cover_thumb').eq('listed',true).gt('photo_count',0).order('event_date',{ascending:false,nullsFirst:false}).order('created_at',{ascending:false})).then(({data})=>{
   albums=data||[];
-  albg.innerHTML=albums.map(x=>`<a class="alb" href="album.html?id=${x.id}"><div class="protect"><img loading="lazy" decoding="async" src="${esc(x.cover_thumb||x.cover_url)}" alt="${esc(x.title)}"></div><span class="alb-tag">Album</span><div class="alb-cap"><b>${esc(x.title)}</b><span>${[adt(x.event_date),x.photo_count+' photos'].filter(Boolean).join(' &middot; ')}</span></div></a>`).join('');
+  albg.innerHTML=albums.map(x=>`<a class="alb" data-id="${x.id}" href="album.html?id=${x.id}"><div class="protect"><img loading="lazy" decoding="async" src="${esc(x.cover_url||x.cover_thumb)}" alt="${esc(x.title)}"></div><span class="alb-tag">Album</span><div class="alb-cap"><b>${esc(x.title)}</b><span>${[adt(x.event_date),x.photo_count+' photos'].filter(Boolean).join(' &middot; ')}</span></div></a>`).join('');
   paintAlb();if(location.hash=='#events'){const c=document.querySelector('[data-c=events]');if(c)c.click()}}).catch(()=>{});
  const m=new bootstrap.Modal('#lb');let cur;
  async function social(id){
