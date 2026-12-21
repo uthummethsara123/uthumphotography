@@ -103,9 +103,9 @@ const gate=cb=>{
   if(on&&c.state=='running'){startAmb();cb();return}
   const g=d.createElement('div');g.id='gate';
   g.innerHTML='<div class="gin"><img class="ap" src="img/aperture.png" alt=""><button type="button" class="btn btn-ac" data-s="1">Enter with sound</button><button type="button" class="btn btn-ac" data-s="0">Enter without sound</button></div>';
-  d.body.appendChild(g);gateUp=true;let done=false,fin=false;
-  const finish=()=>{if(fin)return;fin=true;gateUp=false;g.classList.add('out');setTimeout(()=>g.remove(),800);cb()};
-  const enter=snd=>{if(done)return;done=true;gateUp=false;
+  d.body.appendChild(g);gateUp=true;r.classList.add('gate-lock');let done=false,fin=false;
+  const finish=()=>{r.classList.remove('gate-lock');if(fin)return;fin=true;gateUp=false;g.classList.add('out');setTimeout(()=>g.remove(),800);cb()};
+  const enter=snd=>{if(done)return;done=true;gateUp=false;r.classList.remove('gate-lock');
    if(snd){on=true;try{localStorage.snd='1'}catch(e){}paint();setTimeout(finish,1500);c.resume().then(()=>{startAmb();S.shutter();finish()}).catch(finish)}
    else{on=false;try{localStorage.snd='0'}catch(e){}paint();stopAmb(.3);calm();finish()}};
   g.querySelectorAll('button[data-s]').forEach(b=>{b.onclick=()=>enter(b.dataset.s=='1')});
