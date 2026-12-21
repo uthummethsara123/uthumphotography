@@ -22,8 +22,13 @@ else{const runIntro=()=>{
   const t=[setTimeout(()=>{i.classList.add('l');window.FX&&FX.s.logo()},1950),setTimeout(open,3100),setTimeout(ready,3400)];
  });
 };window.FX&&FX.gate?FX.gate(runIntro):runIntro()}
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting||e.boundingClientRect.bottom<0){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:0,rootMargin:'0px 0px 14% 0px'});
 d.querySelectorAll('.rv').forEach(x=>io.observe(x));
+/* fast scrolling: reveal at once, and catch anything the observer skipped over */
+let ly=scrollY,lt=performance.now(),ft,st;
+addEventListener('scroll',()=>{const n=performance.now(),v=Math.abs(scrollY-ly)/Math.max(1,n-lt);ly=scrollY;lt=n;
+ if(v>1.4){d.documentElement.classList.add('fast');clearTimeout(ft);ft=setTimeout(()=>d.documentElement.classList.remove('fast'),300)}
+ clearTimeout(st);st=setTimeout(()=>{d.querySelectorAll('.rv:not(.in)').forEach(x=>{if(x.getBoundingClientRect().top<innerHeight*1.05){x.classList.add('in');io.unobserve(x)}})},120)},{passive:true});
 const plx=d.querySelector('.plx'),pbg=plx&&plx.querySelector('.plx-bg'),plxc=plx&&plx.querySelector(':scope>.container');
 const pu=()=>{if(!plx||rm)return;const r=plx.getBoundingClientRect(),c=r.top+r.height/2-innerHeight/2;pbg.style.setProperty('--pp',(c*-.14)+'px');plxc.style.transform=`translate3d(0,${c*.06}px,0)`};
 pu();addEventListener('resize',pu);
