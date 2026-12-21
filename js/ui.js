@@ -1,6 +1,5 @@
 (()=>{const r=document.documentElement;
-addEventListener('pointermove',e=>{r.style.setProperty('--mx',e.clientX+'px');r.style.setProperty('--my',e.clientY+'px')},{passive:true});
-let tk=0;addEventListener('scroll',()=>{if(tk)return;tk=requestAnimationFrame(()=>{tk=0;r.style.setProperty('--sy',scrollY)})},{passive:true});
+let pm=0,px=0,py=0;addEventListener('pointermove',e=>{px=e.clientX;py=e.clientY;if(pm)return;pm=requestAnimationFrame(()=>{pm=0;r.style.setProperty('--mx',px+'px');r.style.setProperty('--my',py+'px')})},{passive:true});
 const nav=document.querySelector('.navbar'),ul=document.querySelector('#n ul');
 if(nav)nav.addEventListener('pointermove',e=>nav.style.setProperty('--nx',(e.clientX-nav.getBoundingClientRect().left)+'px'));
 const nt=document.querySelector('.navbar-toggler'),tb=document.getElementById('themeBtn');
